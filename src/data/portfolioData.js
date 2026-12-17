@@ -32,6 +32,8 @@ export const SHIPPED_GAMES = [
     studio: 'Fabulous Fun',
     genre: 'Kids Virtual Pet & Mini-Games',
     categoryBadge: 'Soft-Shaded Cartoon',
+    category: 'Educational • Kids 3+',
+    rating: '4.1★',
     downloads: '10K+',
     playUrl: 'https://play.google.com/store/apps/details?id=com.fabulousfun.piggypet',
     icon: './games/piggy/icon.png',
@@ -40,11 +42,27 @@ export const SHIPPED_GAMES = [
     disciplines: ['characters', 'ui', 'props', 'environments'],
     tagline:
       'Warm, expressive cartoon character art, multi-room daycare scenes, and tactile kids-friendly UI & dress-up systems.',
+    gameplaySummary:
+      '15-activity toddler and preschool virtual pet daycare game teaching daily routines, good habits, shapes, and emotions through playful pretend-play mini-games.',
+    gameModes: [
+      'Morning Wake-Up & Potty Training',
+      'Bubble Bath & Grooming',
+      'Wardrobe Dress-Up',
+      'Fruit & Juice Feeding',
+      'Pig Doctor Checkup',
+      'Box Balance',
+      'Balloon Ride',
+      'Emotion Play & Bubbles',
+      'Circus Fun & Trampoline',
+      'Shape Builder',
+      'Farm Home Cleaning',
+      'Glow Farm & Pig Magician',
+    ],
     deliverables: [
-      'Lead mascot piglet + secondary circus elephant character with expressive emotion states',
-      'Modular dress-up wardrobe layering (hats, starry jackets, shoes, accessories) & selection cards',
-      'Cozy painted backgrounds (barn bedroom, bathroom, dining table, circus stage) with atmospheric glow',
-      'Chunky kids-safe HUD, gloved tutorial hand cues, food props & high-CTR Play Store key art',
+      'Lead mascot piglet + secondary circus elephant character with expressive emotion states (Emotion Play, bath, doctor, circus)',
+      'Modular dress-up wardrobe layering (hats, starry jackets, shoes, accessories) & high-contrast selection cards',
+      'Cozy painted rooms (bedroom, potty bathroom, dining table, farm home, circus stage) with warm atmospheric glow',
+      'Daily-routine & mini-game props: doctor stethoscope, thermometer, syrup, bath bubbles, balance boxes, balloon pump, shapes & Play Store key art',
     ],
     palette: [
       { name: 'Piggy Pink', hex: '#F78DB4' },
@@ -97,6 +115,8 @@ export const SHIPPED_GAMES = [
     studio: 'Fabulous Fun',
     genre: 'Hidden Object & World Puzzle',
     categoryBadge: 'Illustrated Environments',
+    category: 'Puzzle • 100+ Levels',
+    rating: '3.2★',
     downloads: '10K+',
     playUrl:
       'https://play.google.com/store/apps/details?id=com.fabulousfun.findthepigeon.hiddenobject',
@@ -106,6 +126,18 @@ export const SHIPPED_GAMES = [
     disciplines: ['environments', 'characters', 'ui'],
     tagline:
       '100+ hand-drawn style global landmark illustrations, disguised pigeon poses, and world-map progression UI.',
+    gameplaySummary:
+      'Relaxing seek-and-find hidden object puzzle spanning 100+ progressive levels across global landmark worlds with an interactive magnifying-glass hint system and unlockable regions.',
+    gameModes: [
+      '100+ Progressive Levels',
+      'Egypt Ruins & Desert',
+      'Italy & Venetian Canals',
+      'France & Paris Plazas',
+      'England & Japan Worlds',
+      'Magnifying Glass Hints',
+      'Disguised Pigeon Variants',
+      'World Unlock Map',
+    ],
     deliverables: [
       'Detailed architectural scenes across global landmarks (Egypt, France, Italy, England, Germany, Japan)',
       'Multi-pose pigeon variations designed to blend naturally into architectural depth & rooflines',
@@ -157,6 +189,8 @@ export const SHIPPED_GAMES = [
     studio: 'Fabulous Fun',
     genre: '100+ Mini-Games & ASMR Puzzle',
     categoryBadge: 'Clean Vector & 2.5D',
+    category: 'Simulation • 100+ Mini-Games',
+    rating: '4.2★',
     downloads: '10K+',
     playUrl:
       'https://play.google.com/store/apps/details?id=com.fabulousfun.trickyantistresspuzzle',
@@ -166,9 +200,22 @@ export const SHIPPED_GAMES = [
     disciplines: ['ui', 'props'],
     tagline:
       '100+ distinct mini-game icon tiles, crisp vector props with state changes, and snappy casual HUD design.',
+    gameplaySummary:
+      'Mind Relax: 100+ Tricky Puzzles & Antistress ASMR — a minimalist pastel collection of oddly satisfying ASMR sensory toys, DIY repairs, logic sorting, precision challenges, and brain teasers.',
+    gameModes: [
+      'ASMR Bubble & Balloon Pop',
+      'Drag & Drop Desk Packing',
+      'Smash Party & Wooden Cutter',
+      'Electric Unlock & Charger',
+      'Twisty Tracks & Spinny Fun',
+      'Hoop, Ball & Color Sorting',
+      'DIY Repairs & Cleanup',
+      'Car Parking & Arrow Puzzle',
+      'Memory Cards & Riddles',
+    ],
     deliverables: [
-      '100+ unique mini-game thumbnail icons spanning sorting, ASMR, repair, physics & logic themes',
-      'Clean vector & 2.5D prop sets with intact-vs-interacted states (crushed soda cans, switches, tools)',
+      '100+ unique mini-game thumbnail icons spanning ASMR, sorting, DIY repair, physics, Twisty Tracks & Spinny Fun',
+      'Clean vector & 2.5D prop sets with intact-vs-interacted states (crushed soda cans, switches, rotary dials, tools)',
       'Tactile home-screen collage on graph-paper grid with bold orange/blue UI iconography',
       'Pop-art soda-tab app icon built for high click-through visibility on Google Play',
     ],
@@ -223,7 +270,7 @@ export const PIPELINE_STEPS = [
   {
     step: '01',
     title: 'Concept & AI-Accelerated Exploration',
-    tools: ['Midjourney', 'Adobe Firefly', 'Leonardo AI', 'Gemini / ChatGPT'],
+    tools: ['Antigravity', 'Copilot', 'Gemini / ChatGPT'],
     description:
       'Rapidly explore silhouettes, color scripts, and level themes using targeted prompt engineering and reference boards—cutting early ideation time while locking style direction.',
   },
@@ -254,7 +301,7 @@ export const TOOL_STACK = [
   },
   {
     category: 'AI Production Workflow',
-    items: ['Midjourney', 'Adobe Firefly', 'Leonardo AI', 'ChatGPT & Gemini', 'Generative Fill & Upscaling'],
+    items: ['Antigravity', 'Copilot', 'ChatGPT & Gemini', 'Generative Fill & Upscaling'],
   },
 ];
 

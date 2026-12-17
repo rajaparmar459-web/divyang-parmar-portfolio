@@ -47,6 +47,8 @@ function GameCaseStudy({ game, onOpenLightbox, onCopyHex, copiedHex }) {
                 <span className="badge" style={{ borderColor: `${game.accent}66`, color: game.accent }}>
                   {game.categoryBadge}
                 </span>
+                {game.category && <span className="badge">{game.category}</span>}
+                {game.rating && <span className="badge">{game.rating}</span>}
                 <span className="badge">{game.downloads} Downloads</span>
                 <span className="badge">{game.studio}</span>
               </div>
@@ -55,6 +57,23 @@ function GameCaseStudy({ game, onOpenLightbox, onCopyHex, copiedHex }) {
           </div>
 
           <p className="game-tagline">{game.tagline}</p>
+
+          {game.gameplaySummary && (
+            <p className="game-gameplay-summary">{game.gameplaySummary}</p>
+          )}
+
+          {game.gameModes?.length > 0 && (
+            <div className="game-modes-block">
+              <p className="deliverables-heading">Gameplay, Modes &amp; Activities Built</p>
+              <div className="chip-wrap">
+                {game.gameModes.map((mode) => (
+                  <span key={mode} className="tool-chip">
+                    {mode}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
 
           <p className="deliverables-heading">Art &amp; UI Deliverables</p>
           <ul className="deliverables-list">
