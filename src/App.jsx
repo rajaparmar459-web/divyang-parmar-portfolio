@@ -233,7 +233,7 @@ function GameCaseStudy({ game, onOpenLightbox, onCopyHex, copiedHex }) {
           </div>
         </div>
 
-        <div className="case-media">
+        <div className={`case-media ${game.mediaWide ? 'wide' : ''}`}>
           <div className="device-mockup">
             <button
               type="button"
@@ -259,7 +259,11 @@ function GameCaseStudy({ game, onOpenLightbox, onCopyHex, copiedHex }) {
             </div>
           </div>
 
-          <div className="thumb-strip" role="tablist" aria-label={`${game.title} screenshots`}>
+          <div
+            className={`thumb-strip ${game.mediaWide ? 'wide' : ''}`}
+            role="tablist"
+            aria-label={`${game.title} screenshots`}
+          >
             {game.screenshots.map((shot, idx) => (
               <button
                 key={shot.src}

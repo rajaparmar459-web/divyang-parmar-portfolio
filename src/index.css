@@ -1059,6 +1059,10 @@ button:focus-visible {
   align-items: start;
 }
 
+.case-media.wide {
+  grid-template-columns: 1fr;
+}
+
 .device-mockup {
   background: var(--tint);
   border: 1px solid var(--line);
@@ -1167,6 +1171,18 @@ button:focus-visible {
   padding: 2px;
 }
 
+.thumb-strip.wide {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  max-height: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  padding: 4px 2px 10px;
+  -webkit-overflow-scrolling: touch;
+}
+
 .thumb-item {
   padding: 0;
   border: 2px solid var(--line);
@@ -1175,6 +1191,11 @@ button:focus-visible {
   background: var(--surface);
   opacity: 0.72;
   transition: opacity 0.18s ease, border-color 0.18s ease;
+}
+
+.thumb-item.wide {
+  flex: 0 0 118px;
+  scroll-snap-align: start;
 }
 
 .thumb-item img {
@@ -1859,6 +1880,49 @@ button.contact-tile:hover {
 }
 
 @media (max-width: 660px) {
+  .band {
+    padding-block: 42px;
+    padding-inline: 16px;
+  }
+
+  .hero-band {
+    padding-block: 28px 42px;
+  }
+
+  .hero-kicker-name {
+    font-size: 15px;
+    letter-spacing: 0.24em;
+    margin-bottom: 10px;
+  }
+
+  .role-pill {
+    border-radius: 14px;
+    font-size: 12.5px;
+    line-height: 1.38;
+    padding: 8px 12px;
+    margin-bottom: 16px;
+  }
+
+  .hero-h1 {
+    font-size: clamp(1.95rem, 8.2vw, 2.45rem);
+  }
+
+  .hero-cta {
+    gap: 9px;
+    margin-top: 20px;
+  }
+
+  .hero-cta .btn {
+    flex: 1 1 calc(50% - 5px);
+    min-height: 43px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  .hero-cta .btn:last-child {
+    flex: 1 1 100%;
+  }
+
   .stats-grid,
   .overview-grid,
   .craft-grid,
@@ -1869,19 +1933,169 @@ button.contact-tile:hover {
 
   .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .ongoing-spotlight {
+    padding: 18px;
+    gap: 18px;
+  }
+
+  .ongoing-actions .btn {
+    width: 100%;
+  }
+
+  .breakdown-header {
+    margin: 42px 0 18px;
+    gap: 14px;
+  }
+
+  .filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    width: 100%;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-pill {
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .case-media {
     grid-template-columns: 1fr;
   }
 
-  .thumb-strip {
-    grid-template-columns: repeat(6, 1fr);
-    max-height: none;
+  .case-header {
+    gap: 12px;
+    align-items: flex-start;
   }
 
-  .case-card {
-    padding: 20px;
+  .case-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+  }
+
+  .pill-badge {
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+
+  .case-actions .btn {
+    width: 100%;
+  }
+
+  .device-mockup {
+    padding: 10px;
+  }
+
+  .device-screen-btn:not(.wide) {
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .thumb-strip {
+    display: flex;
+    flex-direction: row;
+    gap: 9px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    max-height: none;
+    padding: 4px 2px 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .thumb-item {
+    flex: 0 0 64px;
+    scroll-snap-align: start;
+  }
+
+  .thumb-item.wide {
+    flex: 0 0 112px;
+  }
+
+  .phones-rail {
+    gap: 14px;
+    padding: 8px 2px 14px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .phone-card {
+    flex: 0 0 166px;
+  }
+
+  .phone-card.wide {
+    flex: 0 0 272px;
+  }
+
+  .case-card,
+  .craft-card,
+  .stage-card,
+  .stack-card,
+  .foundation-card {
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .timeline {
+    gap: 16px;
+  }
+
+  .timeline::before {
+    left: 9px;
+  }
+
+  .tl-item {
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .tl-dot {
+    width: 20px;
+    height: 20px;
+    margin-top: 16px;
+  }
+
+  .tl-card {
+    padding: 18px;
+  }
+
+  .contact-avatar {
+    width: 64px;
+    height: 64px;
+    font-size: 22px;
+    border-radius: 18px;
+    margin-bottom: 14px;
+  }
+
+  .contact-cta-row .btn {
+    width: 100%;
+  }
+
+  .contact-tile {
+    padding: 14px 44px 14px 15px;
+  }
+
+  .lightbox-shell {
+    padding: 52px 14px 16px;
+    gap: 14px;
+  }
+
+  .lightbox-img-wrap {
+    max-height: 40vh;
+  }
+
+  .lightbox-img-wrap img {
+    max-height: 38vh;
+  }
+
+  .lightbox-nav .btn {
+    flex: 1 1 auto;
+    padding: 0 12px;
   }
 
   .no-mobile-sm {
@@ -1890,8 +2104,8 @@ button.contact-tile:hover {
 
   .hero-stage {
     aspect-ratio: auto;
-    padding-top: 290px;
-    margin-top: 18px;
+    padding-top: 255px;
+    margin-top: 20px;
   }
 
   .hero-card-float.card-center {
@@ -1925,20 +2139,66 @@ button.contact-tile:hover {
 
 @media (max-width: 440px) {
   .nav-inner {
-    gap: 10px;
+    gap: 8px;
+    padding-inline: 14px;
+    min-height: 60px;
   }
   .brand {
-    font-size: 17px;
-    gap: 8px;
+    font-size: 16px;
+    gap: 7px;
   }
   .brand-monogram {
-    width: 34px;
-    height: 34px;
-    font-size: 13px;
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+  .nav-actions {
+    gap: 6px;
   }
   .nav-actions .btn-sm {
-    padding: 0 12px;
-    font-size: 13px;
+    padding: 0 11px;
+    font-size: 12.5px;
+    min-height: 35px;
+  }
+  .menu-toggle {
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+  }
+  .hero-cta .btn {
+    flex: 1 1 100%;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav-inner {
+    gap: 6px;
+    padding-inline: 12px;
+  }
+  .brand {
+    font-size: 14.5px;
+    gap: 6px;
+  }
+  .brand-monogram {
+    width: 30px;
+    height: 30px;
+    font-size: 11px;
+  }
+  .nav-actions {
+    gap: 5px;
+  }
+  .nav-actions .btn-sm {
+    padding: 0 9px;
+    font-size: 11.5px;
+    gap: 5px;
+    min-height: 34px;
+  }
+  .menu-toggle {
+    width: 35px;
+    height: 35px;
   }
 }
 
