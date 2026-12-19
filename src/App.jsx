@@ -20,7 +20,6 @@ import {
   Printer,
   Sparkles,
   Star,
-  Video,
   X,
 } from 'lucide-react'
 import {
@@ -115,9 +114,9 @@ const CRAFT_DISCIPLINES = [
     Icon: Brush,
   },
   {
-    title: 'Store Key Art & Motion',
-    desc: 'High-CTR Google Play icons, feature banners, and promo motion graphics crafted in After Effects and Premiere Pro.',
-    Icon: Video,
+    title: 'Store Key Art & Screenshots',
+    desc: 'High-CTR Google Play icons, feature banners, and Store screenshot layouts crafted in Photoshop & Illustrator.',
+    Icon: Sparkles,
   },
   {
     title: 'AI-Assisted Studio Pipeline',
@@ -867,8 +866,8 @@ export default function App() {
               <div className="chip-cloud">
                 <span>Adobe Photoshop</span>
                 <span>Adobe Illustrator</span>
-                <span>Adobe After Effects</span>
-                <span>Adobe Premiere Pro</span>
+                <span>Game UI / HUD</span>
+                <span>Basic After Effects</span>
               </div>
             </div>
 

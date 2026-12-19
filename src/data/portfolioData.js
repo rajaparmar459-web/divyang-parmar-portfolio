@@ -283,10 +283,10 @@ export const PIPELINE_STEPS = [
   },
   {
     step: '03',
-    title: 'Game UI, Store Key Art & Motion',
-    tools: ['Game UI / HUD', 'After Effects', 'Premiere Pro'],
+    title: 'Game UI, Store Key Art & Polish',
+    tools: ['Game UI / HUD', 'Store Screenshots', 'Basic After Effects'],
     description:
-      'Design readable mobile HUDs, 100+ icon systems, Play Store icons/screenshots, and motion graphics promos engineered for player clarity and conversion.',
+      'Design readable mobile HUDs, 100+ icon systems, Play Store icons/screenshots, and clean visual polish engineered for player clarity and conversion.',
   },
 ];
 
@@ -296,8 +296,8 @@ export const TOOL_STACK = [
     items: ['Adobe Photoshop', 'Adobe Illustrator', 'Character & Prop Design', 'Game UI / HUD', 'Iconography & Typography'],
   },
   {
-    category: 'Motion & Video',
-    items: ['Adobe After Effects', 'Adobe Premiere Pro', 'Store Promo Motion', 'UI Transition Polish'],
+    category: 'Store Art & Support',
+    items: ['Store Icons & Screenshots', 'Play Store Feature Banners', 'Basic After Effects', 'UI Polish & Slicing'],
   },
   {
     category: 'AI Production Workflow',
@@ -322,8 +322,8 @@ export const EXPERIENCE_TIMELINE = [
     period: '2023 – 2024',
     points: [
       'Created 2D artwork and visual assets for games.',
-      'Designed high-engagement social media creatives.',
-      'Produced motion graphics using Adobe After Effects and Premiere Pro.',
+      'Designed high-engagement social media posts and promotional creatives.',
+      'Assisted with UI polish and basic motion assets (After Effects).',
     ],
   },
   {
