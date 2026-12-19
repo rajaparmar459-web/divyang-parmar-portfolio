@@ -26,6 +26,7 @@ import {
   ARTIST_PROFILE,
   DISCIPLINE_FILTERS,
   EXPERIENCE_TIMELINE,
+  ONGOING_PROJECTS,
   PIPELINE_STEPS,
   SHIPPED_GAMES,
   TOOL_STACK,
@@ -142,7 +143,13 @@ function GameCaseStudy({ game, onOpenLightbox, onCopyHex, copiedHex }) {
             <img src={game.icon} alt={`${game.title} icon`} className="case-icon" />
             <div>
               <div className="badge-row">
-                <span className="pill-badge accent" style={{ borderColor: `${game.accent}55`, color: game.accent }}>
+                {game.isOngoing && (
+                  <span className="pill-badge ongoing">
+                    <span className="ongoing-dot" />
+                    Ongoing Project
+                  </span>
+                )}
+                <span className="pill-badge accent" style={{ borderColor: `${game.accent}55`, color: game.isOngoing ? '#0e7490' : game.accent }}>
                   {game.categoryBadge}
                 </span>
                 {game.category && <span className="pill-badge">{game.category}</span>}
@@ -152,7 +159,9 @@ function GameCaseStudy({ game, onOpenLightbox, onCopyHex, copiedHex }) {
                     {game.rating.replace('★', '')}
                   </span>
                 )}
-                <span className="pill-badge">{game.downloads} Downloads</span>
+                <span className="pill-badge">
+                  {game.isOngoing ? game.downloads : `${game.downloads} Downloads`}
+                </span>
                 <span className="pill-badge">{game.studio}</span>
               </div>
               <h3 className="case-title">{game.title}</h3>
@@ -219,7 +228,7 @@ function GameCaseStudy({ game, onOpenLightbox, onCopyHex, copiedHex }) {
             </button>
             <a href={game.playUrl} target="_blank" rel="noreferrer" className="btn btn-ghost">
               <ExternalLink size={15} />
-              Google Play
+              {game.ctaLabel || 'Google Play'}
             </a>
           </div>
         </div>
@@ -228,7 +237,9 @@ function GameCaseStudy({ game, onOpenLightbox, onCopyHex, copiedHex }) {
           <div className="device-mockup">
             <button
               type="button"
-              className="device-screen-btn"
+              className={`device-screen-btn ${game.mediaWide ? 'wide' : ''} ${
+                game.mediaWide && !activeShot.isCover ? 'sheet' : ''
+              }`}
               onClick={() => onOpenLightbox(game, activeShotIdx)}
               aria-label={`Open ${activeShot.label} in lightbox`}
             >
@@ -255,7 +266,9 @@ function GameCaseStudy({ game, onOpenLightbox, onCopyHex, copiedHex }) {
                 type="button"
                 role="tab"
                 aria-selected={idx === activeShotIdx}
-                className={`thumb-item ${idx === activeShotIdx ? 'active' : ''}`}
+                className={`thumb-item ${game.mediaWide ? 'wide' : ''} ${
+                  idx === activeShotIdx ? 'active' : ''
+                }`}
                 onClick={() => setActiveShotIdx(idx)}
                 title={shot.label}
               >
@@ -292,21 +305,23 @@ export default function App() {
   const carouselRef = useRef(null)
   const navRef = useRef(null)
 
+  const allProjects = useMemo(() => [...SHIPPED_GAMES, ...ONGOING_PROJECTS], [])
+
   const filteredGames = useMemo(() => {
-    if (activeFilter === 'all') return SHIPPED_GAMES
-    return SHIPPED_GAMES.filter((g) => g.disciplines.includes(activeFilter))
-  }, [activeFilter])
+    if (activeFilter === 'all') return allProjects
+    return allProjects.filter((g) => g.disciplines.includes(activeFilter))
+  }, [activeFilter, allProjects])
 
   const allScreens = useMemo(
     () =>
-      SHIPPED_GAMES.flatMap((game) =>
+      allProjects.flatMap((game) =>
         game.screenshots.map((shot, idx) => ({
           game,
           shot,
           idx,
         })),
       ),
-    [],
+    [allProjects],
   )
 
   // Scroll progress, sticky shadow & subtle hero parallax
@@ -646,6 +661,52 @@ export default function App() {
             ))}
           </div>
 
+          {/* Ongoing Project Spotlight Banner */}
+          {ONGOING_PROJECTS.map((project) => (
+            <div key={project.id} className="ongoing-spotlight rv">
+              <div className="ongoing-copy">
+                <div className="badge-row">
+                  <span className="pill-badge ongoing">
+                    <span className="ongoing-dot" />
+                    Ongoing Project
+                  </span>
+                  <span className="pill-badge">{project.genre}</span>
+                  <span className="pill-badge">{project.downloads}</span>
+                </div>
+                <h3>{project.title}</h3>
+                <p>{project.tagline}</p>
+                <div className="ongoing-actions">
+                  <a
+                    href={project.playUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn-primary btn-sm"
+                  >
+                    <ExternalLink size={14} />
+                    {project.ctaLabel}
+                  </a>
+                  <a href={`#game-${project.id}`} className="btn btn-ghost btn-sm">
+                    Inspect Art &amp; Assets
+                    <ArrowUpRight size={14} />
+                  </a>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                className="ongoing-preview-btn"
+                onClick={() => setLightbox({ game: project, index: 0 })}
+                aria-label={`Preview ${project.title}`}
+              >
+                <img src={project.screenshots[0].src} alt={project.title} />
+                <span className="zoom-pill">
+                  <Maximize2 size={12} />
+                  {project.screenshots.length} Asset Screens
+                </span>
+              </button>
+            </div>
+          ))}
+
           {/* Deep-Dive Art Breakdowns with Discipline Filters */}
           <div className="breakdown-header rv">
             <div>
@@ -688,7 +749,7 @@ export default function App() {
         <div className="wrap">
           <div className="gallery-top rv">
             <div>
-              <div className="eyebrow">All 17 Production Screens</div>
+              <div className="eyebrow">All {allScreens.length} Production Screens</div>
               <h2>Game Screens &amp; UI Gallery</h2>
               <p className="lead">
                 Scroll across live in-game screens, HUDs, scenes, and store art—click any phone frame to open the fullscreen inspector.
@@ -715,14 +776,17 @@ export default function App() {
             }}
           >
             {allScreens.map(({ game, shot, idx }) => (
-              <figure key={`${game.id}-${shot.src}`} className="phone-card">
+              <figure
+                key={`${game.id}-${shot.src}`}
+                className={`phone-card ${game.mediaWide ? 'wide' : ''}`}
+              >
                 <button
                   type="button"
                   className="phone-shell-btn"
                   onClick={() => setLightbox({ game, index: idx })}
                   aria-label={`Inspect ${game.title}: ${shot.label}`}
                 >
-                  <div className="phone-shell">
+                  <div className={`phone-shell ${game.mediaWide ? 'wide' : ''} ${game.mediaWide && !shot.isCover ? 'sheet' : ''}`}>
                     <img src={shot.src} alt={`${game.title}: ${shot.label}`} />
                   </div>
                 </button>
@@ -982,7 +1046,14 @@ export default function App() {
               <X size={18} />
             </button>
 
-            <div className="lightbox-img-wrap">
+            <div
+              className="lightbox-img-wrap"
+              style={
+                lightbox.game.mediaWide && !lightbox.game.screenshots[lightbox.index].isCover
+                  ? { background: '#ffffff', padding: 12 }
+                  : undefined
+              }
+            >
               <img
                 src={lightbox.game.screenshots[lightbox.index].src}
                 alt={lightbox.game.screenshots[lightbox.index].label}
@@ -1047,7 +1118,7 @@ export default function App() {
                   rel="noreferrer"
                   className="btn btn-coral-dark btn-sm"
                 >
-                  Google Play
+                  {lightbox.game.ctaLabel || 'Google Play'}
                   <ExternalLink size={14} />
                 </a>
               </div>

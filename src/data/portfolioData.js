@@ -266,6 +266,98 @@ export const SHIPPED_GAMES = [
   },
 ];
 
+export const ONGOING_PROJECTS = [
+  {
+    id: 'apex',
+    isOngoing: true,
+    mediaWide: true,
+    title: 'APEX STADIUM X — Action Racing',
+    studio: 'In Development',
+    genre: '2D Physics Stunt & Hill-Climb Racing',
+    categoryBadge: 'Anime-Arcade Vector',
+    category: 'Ongoing Project • Playable Web Build',
+    downloads: 'Live Prototype',
+    ctaLabel: 'Play Live Build',
+    playUrl: 'https://apex-stadium-x-racing.airy-swift-9020.chatgpt.site/',
+    icon: './games/apex/intro_machines.webp',
+    accent: '#00E5FF',
+    accentSecondary: '#FFC400',
+    disciplines: ['characters', 'environments', 'ui', 'props'],
+    tagline:
+      'High-energy 2D side-scrolling physics stunt & action racer featuring anime-arcade rider art, 10 custom bikes & cars, 3 scenic biomes, and skewed motorsport UI.',
+    gameplaySummary:
+      'Ongoing interactive 2D physics racing build spanning 30 levels across 3 unlockable biomes with nitro boost, fuel & grip management, speed-gate braking challenges, 4 vehicle upgrade tracks, and rider skin customization.',
+    gameModes: [
+      'Ongoing In-Development Build',
+      '3 Biomes · 30 Progressive Levels',
+      'Vex & Kuro Riders + 6 Gear Skins',
+      '5 Bikes & 5 Cars Garage',
+      'Nitro Boost & Fuel Physics',
+      'Speed Gates & Stunt Flips',
+      'Engine / Suspension / Tires / Fuel Upgrades',
+      'Desktop & Mobile Landscape Controls',
+    ],
+    deliverables: [
+      'Anime-arcade character illustrations & modular helmet/suit gear sheets for Vex and Kuro (6 unlockable colorways)',
+      '10 side-profile vehicle asset sheets across Dirt/Superbikes (Glacier MX, Razor RR) and Cars (Coast Roadster, Summit 4x4, Ion Speedster)',
+      'Full-bleed sunrise stadium key art, chrome logo lockup, and 3 parallax track biomes (Sunlit Pine Valley, Amber Canyon, Twilight Peaks)',
+      'Skewed motorsport HUD & UI: live fuel/nitro bars, REV tachometer, speedometer, level elevation sparklines & touch pedals',
+    ],
+    palette: [
+      { name: 'Midnight Pit', hex: '#0B1829' },
+      { name: 'Racing Gold', hex: '#FFC400' },
+      { name: 'Nitro Cyan', hex: '#00E5FF' },
+      { name: 'Crimson X', hex: '#E62E2D' },
+    ],
+    screenshots: [
+      {
+        src: './games/apex/intro_stadium.webp',
+        label: 'Sunrise Stadium Track Key Art',
+        focus: 'Title Backdrop & Lighting',
+        note: 'Full-bleed racing stadium illustration with floodlights, packed grandstands, checkered flags, and alpine sunrise.',
+        isCover: true,
+      },
+      {
+        src: './games/apex/tracks.webp',
+        label: '3 Track Biome Environments',
+        focus: 'Biome Environment Art',
+        note: 'Triptych environment showcase across Sunlit Pine Valley, Amber Canyon desert arches, and Twilight Peaks aurora tracks.',
+        isCover: true,
+      },
+      {
+        src: './games/apex/lineup.webp',
+        label: 'Vex & Kuro — Rival Rider Lineup',
+        focus: 'Anime-Arcade Character Art',
+        note: 'Full-body hero racer illustrations in armored red and magenta racing suits built for title intros and rider select.',
+      },
+      {
+        src: './games/apex/cars.png',
+        label: 'Custom Cars Fleet (5+ Vehicles)',
+        focus: 'Side-Profile Vehicle Assets',
+        note: 'Clean side-scrolling vehicle art including Coast Roadster, Baja Firefly, Scarlet Six, Summit 4x4, and Ion Speedster.',
+      },
+      {
+        src: './games/apex/bikes.png',
+        label: 'Motorbikes & Cruisers Sheet',
+        focus: 'Vehicle & Suspension Detail',
+        note: 'Detailed 2D motorbike fleet spanning Glacier MX dirt bikes, Copper V-Twin, Mango scooter, Violet Street, and Razor RR.',
+      },
+      {
+        src: './games/apex/people.png',
+        label: 'Modular Rider Heads & Suit Skins',
+        focus: 'Character Customization Assets',
+        note: 'Modular side-profile rider portraits and swappable racing vests engineered for in-game helmet and suit skin selection.',
+      },
+      {
+        src: './games/apex/intro_title.webp',
+        label: 'APEX STADIUM X Logo & Key Art',
+        focus: 'Title Typography & Branding',
+        note: 'Chrome metallic bevel lettering with racing gold accents, checkered flags, and crimson X emblem.',
+      },
+    ],
+  },
+];
+
 export const PIPELINE_STEPS = [
   {
     step: '01',
